@@ -1,0 +1,128 @@
+{
+  "name": "ResourceListing",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Resource title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed description"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "textbook",
+        "lab_equipment",
+        "notes",
+        "electronics",
+        "supplies",
+        "other"
+      ],
+      "description": "Resource category"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Academic subject"
+    },
+    "course_code": {
+      "type": "string",
+      "description": "Course code if applicable"
+    },
+    "condition": {
+      "type": "string",
+      "enum": [
+        "excellent",
+        "good",
+        "fair",
+        "poor"
+      ],
+      "description": "Item condition"
+    },
+    "price": {
+      "type": "number",
+      "description": "Asking price"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "sell",
+        "buy",
+        "exchange"
+      ],
+      "description": "Listing type"
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Image URLs"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "sold",
+        "closed"
+      ],
+      "default": "active",
+      "description": "Listing status"
+    },
+    "contact_method": {
+      "type": "string",
+      "enum": [
+        "email",
+        "phone",
+        "both"
+      ],
+      "default": "email",
+      "description": "Preferred contact method"
+    }
+  },
+  "required": [
+    "title",
+    "description",
+    "category",
+    "price",
+    "type"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": {
+          "$in": [
+            "user",
+            "admin"
+          ]
+        }
+      }
+    },
+    "read": {},
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

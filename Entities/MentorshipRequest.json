@@ -1,0 +1,101 @@
+{
+  "name": "MentorshipRequest",
+  "type": "object",
+  "properties": {
+    "mentor_id": {
+      "type": "string",
+      "description": "Mentor user ID"
+    },
+    "mentee_id": {
+      "type": "string",
+      "description": "Mentee user ID"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Area of mentorship"
+    },
+    "message": {
+      "type": "string",
+      "description": "Initial message"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "accepted",
+        "declined",
+        "completed"
+      ],
+      "default": "pending",
+      "description": "Request status"
+    },
+    "meeting_preference": {
+      "type": "string",
+      "enum": [
+        "online",
+        "in_person",
+        "flexible"
+      ],
+      "description": "Meeting preference"
+    }
+  },
+  "required": [
+    "mentor_id",
+    "subject",
+    "message"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": {
+          "$in": [
+            "user",
+            "admin"
+          ]
+        }
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "mentor_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "mentor_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
